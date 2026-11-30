@@ -196,6 +196,311 @@
           <div id="js-content" class="content-ll">
             
   
+    <article id="post-grh" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/11/30/grh/">尝试理解黎曼猜想的证明</a>
+    </h1>
+  
+  
+    <p class="subtitle">
+      朗兰兹纲领及其他
+    </p>
+  
+
+        
+        <a href="/2026/11/30/grh/" class="archive-article-date">
+  	<time datetime="2026-11-30T20:21:31.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-30</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <!-- TODO: 视频链接 -->
+<p>解析数论这个领域笔者完全是门外汉，之所以要做这个视频不是蹭热点。
+十几年前曾看过一个（可能是卢昌海作的）长篇连载的黎曼猜想系列文章，大概只对前面几篇还有印象，我之前对黎曼猜想的认知还停留在那里。
+近期涌现出许多其他播主的黎曼猜想科普视频，重新勾起了我的好奇心。
+另一方面也是因为笔者对AI技术向公众保持开放性的前景感觉不乐观。
+要知道很多技术刚出现的时候人们带着天真的好奇心会无所顾忌地使用，假以时日往往事情会起变化。
+或者被强权所垄断，或者成为禁忌。Anthropic对部分地区的封杀就是一个不好的苗头，当然这样的苗头还有很多，我们点到为止吧。</p>
+<p>所以，趁还有得用的时候就赶紧用了。比如我一直有个“逆向蒸馏”的想法，即让知识从LLM回流人脑。
+我试验下来这件事并不容易，LLM写出的一句话往往带着极高的语境，听不懂是正常的——
+普通人类交流中也都会假定对方早已了解了背景常识。
+所以这个逆向蒸馏看起来必须要交互式地进行，让LLM单边输出完整有意义的科普作品是不现实的。</p>
+<p>回到黎曼猜想的证明，虽然不能完全理解，了解梗概也是有意义的。
+比如<em>模形式</em>，一旦领悟了它的威力，说不定哪天就会作为一个强大的工具派上用场。
+于是我索性把题目整个交给 AI，让它生成一份简明易懂的纲领解释材料，并作为一个科普视频的解说词。
+当给出了选题，LLM输出的文字稿笔者初步浏览后的第一印象，让我想起了丘成桐在书曾说很多时候做数学证明就像搞工程。
+工程上为了解决一个问题，我们选定技术路线之后把问题拆解成若干步骤，逐个攻破难题，遇山开山逢水搭桥。
+这一套笔者很熟悉，但是与我们理想中对数学印象——通过探究实在的深层结构，不断以更高的观点来转化问题，直到答案变得显而易见——迥然不同。
+也许达成证明只是领悟途中的一个垫脚石，用坚实的逻辑替代信仰，从而坚定探索方向，也是很重要的。</p>
+<p>另外了解了朗兰兹纲领的梗概后会发现，黎曼猜想这个方向虽然没有彻底解决，一百多年来其实早已取得了丰硕的成果。
+背后的思想很有意思，并且联系到$\zeta$函数在量子场论中的诸多应用，它的确深刻地反映了自然的结构。
+AI给出的证明思路有点类似于大力出奇迹，背后的深刻结构仍有带挖掘。</p>
+<p>限于篇幅，视频对很多问题的介绍只能蜻蜓点水，这里我尝试让AI Agent透彻地展开相关内容的讲解，作为《尝试理解黎曼猜想的证明》的文字版。
+中间间杂了一些笔者的追问与LLM给出的解答。</p>
+<p>以下来自AI Agent。</p>
+<hr>
+<p>起因是 Levent Alpoge 发出的一份简短<a target="_blank" rel="noopener" href="https://alpo.ge/remark.pdf">声明</a>：他说自己和 Claude 一起，找到了黎曼猜想的证明，而且方法可以推广到广义黎曼猜想（GRH），论证已经全部在 Lean 里形式化。</p>
+<p>如果这件事最终被数学界确认，那它将是我们这个时代能亲眼见证的最重要的奇迹之一。
+“笔者”在片中给它排了个座次：仅次于人类殖民火星，略高于韦伯望远镜升空，也略高于 AlphaGo 击败人类围棋冠军，约等于亲眼目睹参宿四爆发。</p>
+<p>为了不浪费这个无数前人梦寐以求的见证机会，总得理解得深入一点吧：它到底证明了什么，又为什么要动用这么多看起来八竿子打不着的数学？</p>
+<p>视频受限于时长，很多地方只能点到为止。
+这篇文章是视频旁白的“加长版”，把片中一笔带过的推导和背景补上。
+读者需要的预备知识大约是工科高等数学：导数、积分、复数、矩阵，加上一点信号处理里的频谱概念。
+现代数论、表示论、自守形式这些，都会在需要的时候现场介绍。</p>
+<p>先声明一句：<strong>下文讲的是对一条证明路线的理解，不是对证明的核验。</strong>
+这份证明目前还在等待数学界的检验，Alpoge 本人也说论证“长得离谱”，他打算之后再写一份正经的人类可读版本。
+凡是涉及这条路线本身的内容，下文都会标成“路线设想”。</p>
+<h2 id="远景：黎曼猜想说了什么">远景：黎曼猜想说了什么</h2>
+<h3 id="一个画面">一个画面</h3>
+<p>黎曼猜想的科普已经很多了，这里只帮你回忆一个画面。</p>
+<p>数一数不超过 $x$ 的素数有多少个，记作 $\pi(x)$。
+画出来是一道不规则的阶梯，每遇到一个素数就上一级台阶。
+高斯在少年时代就猜到，这道阶梯大致贴着一条平滑曲线 $\mathrm{Li}(x) = \int_2^x \frac{dt}{\log t}$ 往上爬。</p>
+<p>黎曼在 1859 年的那篇八页论文里，把“大致”精确化了。
+用对数加权的计数会更方便一点：记 $\psi(x) = \sum_{n \le x} \Lambda(n)$，其中 $\Lambda(n)$ 在素数幂 $p^k$ 处取 $\log p$，其余处为 0<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>。
+它满足一个精确的等式，叫<strong>显式公式</strong>：</p>
+<p>$$
+\psi(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\left(1 - x^{-2}\right)
+$$</p>
+<p>右边的求和遍历 ζ 函数所有的非平凡零点 $\rho$。
+主项 $x$ 是平滑的那条曲线；每个零点贡献一道修正波，把曲线一点点拉向真实的阶梯。</p>
+<p><img src="/images/grh/explicit-formula.svg" alt="零点修正波一道道叠加，平滑曲线逐渐贴近素数阶梯"></p>
+<p>把零点写成 $\rho = \beta + i\gamma$，那道波就是</p>
+<p>$$
+x^{\rho} = x^{\beta} \cdot e^{i\gamma \log x}
+$$</p>
+<p>虚部 $\gamma$ 决定它怎样振荡，实部 $\beta$ 决定振幅随 $x$ 涨得多快。
+所有零点都落在 $0 &lt; \beta &lt; 1$ 的带状区域里。
+<strong>黎曼猜想说：它们全都在 $\beta = \frac12$ 这条临界线上。</strong>
+如果这样，每道波的振幅都只有 $\sqrt{x}$ 那么大，素数计数的误差就被压在平方根附近。
+反过来也对：von Koch 在 1901 年证明了</p>
+<p>$$
+\text{RH} \iff \psi(x) = x + O\!\left(\sqrt{x}\,\log^2 x\right)
+$$</p>
+<p>所以黎曼猜想可以换一种说法：<strong>素数计数的误差，有没有小到平方根？</strong>
+这个说法后面会反复出现。</p>
+<blockquote>
+<p>Q: 按照$\psi(x)$的原始定义，它是一个实值函数，为什么“显式公式”中出现了复数$\rho$？求和项是怎样做到全部抵消了虚部的？</p>
+<p>A: <details><summary>零点关于实轴成对，虚部两两抵消</summary></p>
+<p>$\psi(x)$ 本身是实数，就是那道每越过一个素数幂就跳高 $\log p$ 的阶梯。右边单独一项 $x^\rho/\rho$ 确实是复数，但零点成对出现：由 $\zeta(\bar s)=\overline{\zeta(s)}$，$\rho$ 是零点，$\bar\rho$ 也必然是。把一对合并，</p>
+<p>$$
+\frac{x^\rho}{\rho}+\frac{x^{\bar\rho}}{\bar\rho}=2\,\mathrm{Re}\frac{x^\rho}{\rho}=\frac{2x^\beta}{|\rho|}\cos\left(\gamma\log x-\arg\rho\right),\qquad \rho=\beta+i\gamma
+$$</p>
+<p>虚部正好抵消，只剩一个实的余弦波，振幅 $2x^\beta/|\rho|$。图中每个零点都连同共轭一起加入，部分和便始终是实数，与被逼近的阶梯共用同一根纵轴。</p>
+</details>
+<p>Q: 这个 $\sum_{\rho}$ 是上下两个半平面的零点全都遍历的？</p>
+<p>A: <details><summary>两半都遍历，但只能按 $|\gamma|\le T$ 对称截断</summary></p>
+<p>是全部非平凡零点，$\gamma&gt;0$ 与 $\gamma&lt;0$ 各算一次。临界线上的零点成对出现为 $\rho$ 与 $\bar\rho$，两半合起来才是一支实的余弦波，所以等价的写法是</p>
+<p>$$
+\psi(x)=x-2\sum_{\gamma&gt;0}\mathrm{Re}\frac{x^{\rho}}{\rho}-\log 2\pi-\tfrac12\log\left(1-x^{-2}\right)
+$$</p>
+<p>要小心的是这个和不绝对收敛（$\sum 1/|\rho|$ 发散），不能随意分组或重排。严格写法是按 $|\gamma|\le T$ 上下同时截断、再令 $T\to\infty$，余项是 $O(x\log^2(xT)/T)$。图注说“连同共轭”，做的正是这种对称截断：只加 $\rho$ 不加 $\bar\rho$，部分和是复数，也不是这条定理允许的取法。</p>
+<p>这里的 $T$ 是<strong>截断高度</strong>：它不是某个特定零点的高度，也不是随 $x$ 变的量，而是我们自己设的一道门槛——只把虚部绝对值不超过 $T$ 的零点算进去，所以门槛以内是有限和，可以放心计算，之后再让 $T\to\infty$ 取极限。$T$ 越大，漏掉的零点越少、余项 $O(x\log^{2}(xT)/T)$ 越小，但要加的项也越多（高度 $T$ 以内的零点个数约为 $\frac{T}{2\pi}\log\frac{T}{2\pi}$）。这是一笔典型的两头账：<strong>精度换工作量</strong>。实际使用时，把 $T$ 取到 $\sqrt{x}$ 乘几个对数因子，余项就被压到 $\sqrt{x}$ 量级——正好是黎曼猜想关心的那个尺度。</p>
+</details>
+</blockquote>
+<h3 id="平行世界里，这个问题早已解决">平行世界里，这个问题早已解决</h3>
+<p>数学家有一个“缩小版的平行世界”：有限域。
+在有限域 $\mathbb{F}_q$ 里，数字在一个只有 $q$ 格的钟面上运算，加到头就绕回来。</p>
+<p>“域”可以理解成一个<strong>四则运算都畅通无阻</strong>的数系：加、减、乘、除（除数不为零）都算得下去，
+结果仍落在数系内部，并满足交换律、结合律、分配律。有理数、实数、复数都是域。
+有限域只多一条要求：元素只有有限多个。</p>
+<p>最简单的例子是模素数 $p$ 的钟面算术，记作 $\mathbb{F}_p$。
+取 $p = 7$，钟面只有 0 到 6 七格，加法和乘法算完就绕回来：</p>
+<p>$$
+5 + 6 = 11 \equiv 4 \pmod 7, \qquad 5 \times 6 = 30 \equiv 2 \pmod 7
+$$</p>
+<p>七格自成一个封闭世界——任取两个数相加、相乘，结果仍落在 0 到 6 之间，这就是<strong>封闭性</strong>。
+$0$ 是加法的零元，$1$ 是乘法的单位元；每个数都有相反数，例如 $3 + 4 \equiv 0$，所以 $4$ 是 $3$ 的相反数。</p>
+<p>最要紧的是除法。这里每个非零数都有倒数：$3 \times 5 = 15 \equiv 1$，于是 $5$ 的倒数是 $3$，$2 \div 5 = 2 \times 3 = 6$。
+换成 12 格的钟面就不行了：$2 \times 6 \equiv 0$，两个非零数乘出零来，$2$ 就永远找不到倒数，除法失效。
+所以钟面的格数只能取素数；取素数的幂 $p^n$ 也可以，$\mathbb{F}_4$、$\mathbb{F}_9$ 同样是域，
+只是元素不再按钟面数字运算，而要按多项式来算（后面出现的 $q$ 就是这样的素数幂）。</p>
+<p>在这个世界里也可以问同样的问题。
+比如取一条曲线（一个多项式方程），数它在 $\mathbb{F}_q$ 里有多少个解。
+答案大约是 $q+1$，而误差有一个漂亮的上界（Weil，1948）：</p>
+<p>$$
+\left| N - (q+1) \right| \le 2g\sqrt{q}
+$$</p>
+<p>其中 $g$ 是曲线的亏格，可以粗略理解为曲线上“洞”的个数。
+<strong>误差恰好是平方根量级</strong>，这正是有限域版本的黎曼猜想。</p>
+<p>这个结论有两种证明，后面我们还会回来细说。
+这里先讲其中初等的那一种，Stepanov 在 1969 年提出、Bombieri 在 1973 年完善的方法。
+它的思路妙到几乎像个脑筋急转弯：</p>
+<ol>
+<li>构造一个辅助多项式 $R$，要求它在<strong>每一个</strong>要数的点上都消失，而且是消失 $m$ 重（像 $(x-a)^m$ 那样，连同前 $m-1$ 阶导数都为零）。</li>
+<li>一个非零多项式的零点，按重数计算，总数不超过它的次数 $D$。</li>
+<li>于是 $m \cdot N \le D$，点数 $N$ 就被卡住了：$N \le D/m$。</li>
+</ol>
+<p>难点在第 1 步：要让一个次数不太高的多项式在那么多点上高重消失，凭什么做得到？
+答案藏在有限域的一个“欺骗”里：有一个多项式，在要数的点上和 $x$ 完全分不出区别，可它求导时整块消失。</p>
+<p>先用 $\mathbb{F}_7$ 做一个具体例子。有限域里的 Frobenius 映射就是</p>
+<p>$$
+\operatorname{Fr}(a)=a^7.
+$$</p>
+<p>一般地，在 $\mathbb{F}_q$ 上，Frobenius 就是把每个元素送到它的 $q$ 次方的映射 $a\mapsto a^q$。它是有限域的一个自同构；在 $\mathbb{F}_q$ 自己里面它恰好是恒等映射，但放到更大的代数扩域里，未必还是恒等。</p>
+<p>因为 $\mathbb{F}_7$ 里每个元素都满足 $a^7=a$，所以对 $0,1,\ldots,6$ 这些点来说，函数 $x^7$ 和函数 $x$ 取值完全相同。注意，这不是说两个<strong>形式多项式</strong>相等：$x^7\neq x$；只是它们在 $\mathbb{F}_7$ 的点上看起来一样。</p>
+<p>再看点 $a=3$。普通多项式 $A(x)=x-3$ 在 $3$ 处只有一个简单零点。把 $x$ 换成 $x^7$，得到</p>
+<p>$$
+R(x)=A(x^7)=x^7-3=x^7-3^7=(x-3)^7.
+$$</p>
+<p>于是 $R$ 在 $x=3$ 处变成了 $7$ 重零点；而在每个 $a\in\mathbb{F}_7$ 上，仍有</p>
+<p>$$
+R(a)=a^7-3=a-3=A(a).
+$$</p>
+<p>也就是说，Frobenius 让我们在有限域点上保持原来的函数值，却把零点重数自动放大。</p>
+<p>一般地，在特征 $p$ 的有限域里 $q=p^e$，有</p>
+<p>$$
+A(x^q)=A(x)^q,\qquad \frac{d}{dx}A(x^q)=0.
+$$</p>
+<p>因此，如果 $A$ 在某点有一个零点，$A(x^q)$ 就会把它提升成至少 $q$ 重零点；如果原来是 $r$ 重，重数就变成 $rq$。这就是“导数失效”：不是 $x^q$ 和 $x$ 作为形式多项式相等，而是 $x^q$ 在 $\mathbb{F}_q$ 点上表现得像 $x$，同时它的形式导数为零。</p>
+<p>导数恒为零意味着：<strong>只要它在某点取零，那里就自动是重零点</strong>——重数是一次乘上去的，不必一阶一阶地凑。</p>
+<blockquote>
+<p>Q: 用 $\mathbb{F}_7$ 举例，是不是把 Frobenius 简化过头了？换成“更高维”的有限域又是什么样？</p>
+<p>A: <details><summary>$\mathbb{F}_7$ 上 Frobenius 是恒等映射，$e\ge 2$ 时才看得到它的阶</summary></p>
+<p>确实简化了一层，但不影响前面的论证。要分清两个映射：这里真正用的是 $a\mapsto a^q$，它在 $\mathbb{F}_q$ 上是<strong>恒等映射</strong>；而作为 Galois 自同构的 Frobenius 是 $a\mapsto a^p$，它在 $\mathbb{F}_p$ 上同样恒等，所以在 $\mathbb{F}_7$ 里完全隐形——$\operatorname{Gal}(\mathbb{F}_7/\mathbb{F}_7)$ 是平凡群。</p>
+<p>元素更多的有限域都长这样：$\mathbb{F}_q$，其中 $q=p^e$ 且 $e\ge 2$；它是 $\mathbb{F}_p$ 上的 $e$ 维向量空间，元素按“模一个不可约多项式的多项式”运算。这时 $a\mapsto a^p$ 才露出真面目：它是 $\mathbb{F}_p$ 上的线性映射（对扩域却不是），阶恰为 $e$，不动点集正好是 $\mathbb{F}_p$，还把 $e$ 个共轭元素轮换一圈。最小例子是 $\mathbb{F}_4=\mathbb{F}_2[\alpha]$，取 $\alpha^2+\alpha+1=0$：Frobenius 交换 $\alpha$ 与 $\alpha+1$、固定 $0$ 和 $1$，阶为 2。</p>
+<p>对前面的论证没有损失：$x^q-x$ 的根仍是整个 $\mathbb{F}_q$，导数 $q x^{q-1}$ 仍为零，与 $e$ 是多少无关。但后文 Deligne 那一节靠的恰恰是 Frobenius 在上同调上的特征值（绝对值 $\sqrt q$ 的那个），那里用的是作用在 $\overline{\mathbb{F}_q}$ 上的 Frobenius，$\mathbb{F}_7$ 这种小例子承载不了。</p>
+</details>
+</blockquote>
+<blockquote>
+<p>Q: Frobenius 放到函数域上，再举一个例子？</p>
+<p>A: <details><summary>两个词先看清：$p$ 次幂居然能加；函数域是“把素数换成点”的世界</summary></p>
+<p><strong>一般的 Frobenius：$p$ 次幂是个环同态。</strong>
+通常 $(a+b)^2 \neq a^2 + b^2$，中间会冒出 $2ab$。但在特征 $p$ 的世界里，二项式系数 $\binom{p}{k}$ 全被 $p$ 整除，中间项统统消失：</p>
+<p>$$
+(a+b)^p=a^p+b^p,\qquad (ab)^p=a^pb^p .
+$$</p>
+<p>取 $p$ 次幂因此是个<strong>环同态</strong>——不是谁硬造出来的映射，而是“特征 $p$”这个设定自己长出来的那种新对称。在有限域上它还是自同构；它把 $\mathbb{F}_{p^e}$ 里的共轭元素轮换一圈，阶恰好是 $e$，这就是上一节说的事。</p>
+<p><strong>函数域：把整数世界换个名字。</strong>
+取一条 $\mathbb{F}_q$ 上的曲线（比如 $y^2 = x^3 + x$），它上面的有理函数——能加减乘除的全体——构成一个域，记作 $\mathbb{F}_q\bigl(C\bigr)$。它和 $\mathbb{Q}$ 是一一对得上的：</p>
+<table>
+<thead>
+<tr>
+<th>整数世界</th>
+<th>函数域世界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有理数 $\mathbb{Q}$</td>
+<td>曲线上的有理函数 $\mathbb{F}_q\bigl(C\bigr)$</td>
+</tr>
+<tr>
+<td>素数 $p$</td>
+<td>曲线上的一个点 $P$</td>
+</tr>
+<tr>
+<td>$n$ 被 $p$ 整除几次</td>
+<td>函数在 $P$ 处有几阶零点</td>
+</tr>
+<tr>
+<td>$\zeta(s)=\prod_p \frac{1}{1-p^{-s}}$</td>
+<td>$Z(C,T)=\prod_P \frac{1}{1-T^{\deg P}}$</td>
+</tr>
+</tbody>
+</table>
+<p>同一套故事，“素数”换成了“点”。所以有限域上的黎曼猜想又叫“曲线上的黎曼猜想”。</p>
+<p><strong>到了曲线上，Frobenius 就是“坐标整体取 $q$ 次幂”</strong>：$(x : y : z)\mapsto(x^{q} : y^{q} : z^{q})$。看两个例子。</p>
+<p><strong>射影直线</strong>：亲和的坐标下就是 $x\mapsto x^{q}$。解 $x^{q}=x$，根恰好是 $\mathbb{F}_q$ 的元素，再加无穷远点，不动点数正好 $q+1$——Weil 界的主项就是它，不是估出来的。</p>
+<p><strong>椭圆曲线</strong>：取 $\mathbb{F}_3$ 上的 $E : y^{2} = x^{3} + x$。先在 $\mathbb{F}_3$ 上数点：$(0,0)$、$(2,\pm1)$，加无穷远点共 4 个，即 $3+1$。
+换到 $\mathbb{F}_9=\mathbb{F}_3[i]$（$i^{2}=-1$）就有意思了：$x=i$ 时 $i^{3}+i=0$，所以 $(i,0)$ 在曲线上；Frobenius 把它送到 $(-i,0)$，要作用两次才回到自己。这两个点构成一条长度为 2 的轨道——它们<strong>定义在 $\mathbb{F}_9$ 上，却不是 $\mathbb{F}_3$-有理点</strong>，轨道长度就是定义域的次数。</p>
+<p>直接数也对得上：$\mathbb{F}_9$ 上共 $3+12+1=16$ 个点（三个根各给 $y=0$ 一个点，其余六个 $x$ 值都是平方、各给 2 个，再加无穷远点），正是 $\mathrm{Fr}^{2}$ 的不动点数。</p>
+<p><strong>于是有了那条数点的公式。</strong> 一般地，$\mathrm{Fr}^{r}$ 的不动点就是“在某层扩域上才出现”的点，个数记为 $N_r$。Lefschetz 不动点公式说，数这些不动点可以换成一次线性运算：</p>
+<p>$$
+N_r=\#C(\mathbb{F}_{q^{r}})=\#\mathrm{Fix}(\mathrm{Fr}^{r})=1-a_r+q^{r},\qquad a_r=\alpha^{r}+\beta^{r},\quad \alpha\beta=q .
+$$</p>
+<p>怎么读它：$q^{r}$ 是“整体的贡献”，$1$ 是“常数项的贡献”，中间那项是修正——而修正只用到两个数 $\alpha,\beta$，因为曲线只有一维“上同调”（一般地，维数是 $2g$，$g$ 是洞的个数）。</p>
+<p>例子里 $N_1=4$ 马上定出 $a_1=0$，于是 $\alpha^{2}=-3$、$\alpha=\pm i\sqrt3$，$a_2=-6$，与手数的 $N_2=16$ 吻合。</p>
+<p>最后一点值得记住：$|\alpha|=\sqrt{q}$ 说的正是 $|N_r-q^{r}-1|\le 2q^{r/2}$，也就是 Weil 界——而它与 Stepanov 方法里那个 $\sqrt{q}$ 是同一个数：一个来自“重数取多少最划算”，一个来自“Frobenius 特征值的模”。</p>
+</details>
+</blockquote>
+<p>这就是 Frobenius 带来的便宜：$x^q$ 在点上照常扮演 $x$，却让求导失效。用它去拼辅助多项式，取值不变、重数白送，高重消失就不再昂贵。</p>
+<p>参数怎么取？
+细算下来，重数 $m$ 取到 $\sqrt{q}$ 左右时最划算，误差正好压到 $\sqrt{q}$。
+<strong>请记住这个 $\sqrt{q}$，它在故事的结尾会以另一种面目回来。</strong></p>
+<h3 id="整数世界造不出这种多项式">整数世界造不出这种多项式</h3>
+<p>回到整数，同样的招数立刻卡住。
+整数没有那个“求导等于零的 Frobenius”。
+Alpoge 在声明里说得很直白：在整数上，重数很难找到，它相当于<strong>给整数求导</strong>。</p>
+<p>这条新路线要做的，就是在整数世界里造一种“特殊合金”，替代那个反复消失的多项式：
+用自守形式当总账本，用一串 θ 提升当中继站，一站一站地把“重数”攒起来。</p>
+<p><img src="/images/grh/route-map.svg" alt="证明路线示意：函数域启发 → 整数世界的难题 → 自守形式 → θ 提升中继链 → 误差与零点；下排是读懂中继站所需数学的依赖链"></p>
+<p>要看懂这些中继站，得先懂表示论；表示论操作的是双曲几何和整数铺成的瓦片；看懂瓦片，要靠复分析和 Fourier 分析；再往下是实分析的误差估计；最底下，是代数和拓扑。</p>
+<blockquote>
+<p>Q: 我对实分析的印象比复分析感觉还难，为什么你这里把实分析排在复分析下面了？</p>
+<p>A: <details><summary>这张图排的是依赖关系，不是课程的难度</summary></p>
+<p>从上往下读的意思是“要读懂这一层，得先有下一层”。复分析在这条路线里主要用来<strong>构造</strong>：θ 的变换律、Mellin 变换、留数——条件对上了，结论几乎是结构自动送的。而把一个恒等式变成一个误差界（$\le \sqrt{x}$ 那种），靠的是实分析的手艺：截断、收敛性、分部积分留下的边界项、求和与积分能否交换、以及一个个具体的常数估计。最后这一公里全在实数上跑，所以画在更下面。</p>
+<p>至于“实分析感觉更难”，多半是课程造成的印象：实分析课的重心是 $\varepsilon$-$\delta$ 的严格性，全程在跟不等式较劲；复分析课靠全纯函数的刚性，结论漂亮，证明常常只有一句话。这里说的“实分析的误差估计”更接近前一种里的手艺活，不涉及测度论那些深水区——但它恰恰是这条路线里最费力的地方，后文那句“真正缺的，是足够强的数量估计”说的就是它。</p>
+</details>
+</blockquote>
+<p>这条依赖链太长了，抽象地往上爬一定会迷路，所以先找一个小到能手算、却会经过每一站的例子：<strong>圆上的整数点</strong>。
+具体来说，是两个问题：</p>
+<ul>
+<li>给定一个整数 $n$，方程 $x^2 + y^2 = n$ 有多少个整数解？</li>
+<li>半径不超过 $\sqrt{X}$ 的圆里，一共包着多少个整数点？它和面积 $\pi X$ 差多少？即<strong>高斯圆问题</strong>。</li>
+</ul>
+        
+          <a class="article-more-a" href="/2026/11/30/grh/#more">more >></a>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">math</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">中文</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
     <article id="post-general-piano" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
@@ -1151,87 +1456,6 @@ $$</p>
 			 
         		<li class="article-tag-list-item">
         			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">comic</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-      
-
-      
-
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-ai-art-styles" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2023/05/28/ai-art-styles/">Contemporary Art Genres and Artists Style Exhibition</a>
-    </h1>
-  
-  
-
-        
-        <a href="/2023/05/28/ai-art-styles/" class="archive-article-date">
-  	<time datetime="2023-05-28T23:07:46.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2023-05-28</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <iframe src="/klstudio/art-styles/genres.html" style="border: 0; width: 100%; height: 676px"></iframe>
-        
-          <a class="article-more-a" href="/2023/05/28/ai-art-styles/#more">more >></a>
-        
-      
-
-      
-    </div>
-    <div class="article-info article-info-index">
-      
-      
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">deep_learning</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">aigc</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">art</a>
         		</li>
       		
 		</ul>
