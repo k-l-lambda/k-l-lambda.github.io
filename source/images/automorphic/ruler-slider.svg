@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360"><title>只有λ(y)=1/y让整个群保距</title><rect width="720" height="360" fill="#fff"/><defs>
+<marker id="ah2f6db5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6db5"/></marker>
+<marker id="ahe08a1e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e08a1e"/></marker>
+<marker id="ahc8423b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8423b"/></marker>
+</defs>
+<rect x="30" y="170" width="200" height="170" fill="#f5f8fc" rx="4"/>
+<line x1="30.0" y1="310.0" x2="230.0" y2="310.0" stroke="#aaa" stroke-width="1" />
+<line x1="100.0" y1="310.0" x2="100.0" y2="160.0" stroke="#ccc" stroke-width="0.8" />
+<line x1="110.5" y1="254.0" x2="131.5" y2="254.0" stroke="#2f6db5" stroke-width="3" />
+<text x="135.5" y="258.0" font-size="10" fill="#2f6db5" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >0.335</text>
+<line x1="60.7" y1="233.3" x2="81.7" y2="233.3" stroke="#e08a1e" stroke-width="3" />
+<text x="85.7" y="237.3" font-size="10" fill="#e08a1e" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >0.287</text>
+<text x="130.0" y="152.0" font-size="12" fill="#c8423b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >✗ 比值 0.85</text>
+<text x="130.0" y="140.0" font-size="12" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >α=0.5</text>
+<text x="121.0" y="246.0" font-size="10" fill="#2f6db5" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >z</text>
+<text x="71.2" y="225.3" font-size="10" fill="#e08a1e" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >S(z)</text>
+<rect x="260" y="170" width="200" height="170" fill="#f5f8fc" rx="4"/>
+<line x1="260.0" y1="310.0" x2="460.0" y2="310.0" stroke="#aaa" stroke-width="1" />
+<line x1="330.0" y1="310.0" x2="330.0" y2="160.0" stroke="#ccc" stroke-width="0.8" />
+<line x1="340.5" y1="254.0" x2="361.5" y2="254.0" stroke="#2f6db5" stroke-width="3" />
+<text x="365.5" y="258.0" font-size="10" fill="#2f6db5" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >0.375</text>
+<line x1="290.7" y1="233.3" x2="311.7" y2="233.3" stroke="#e08a1e" stroke-width="3" />
+<text x="315.7" y="237.3" font-size="10" fill="#e08a1e" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >0.274</text>
+<text x="360.0" y="152.0" font-size="12" fill="#c8423b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >✗ 比值 0.73</text>
+<text x="360.0" y="140.0" font-size="12" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >α=1（双曲）</text>
+<text x="351.0" y="246.0" font-size="10" fill="#2f6db5" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >z</text>
+<text x="301.2" y="225.3" font-size="10" fill="#e08a1e" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >S(z)</text>
+<rect x="490" y="170" width="200" height="170" fill="#f5f8fc" rx="4"/>
+<line x1="490.0" y1="310.0" x2="690.0" y2="310.0" stroke="#aaa" stroke-width="1" />
+<line x1="560.0" y1="310.0" x2="560.0" y2="160.0" stroke="#ccc" stroke-width="0.8" />
+<line x1="570.5" y1="254.0" x2="591.5" y2="254.0" stroke="#2f6db5" stroke-width="3" />
+<text x="595.5" y="258.0" font-size="10" fill="#2f6db5" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >0.469</text>
+<line x1="520.7" y1="233.3" x2="541.7" y2="233.3" stroke="#e08a1e" stroke-width="3" />
+<text x="545.7" y="237.3" font-size="10" fill="#e08a1e" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >0.250</text>
+<text x="590.0" y="152.0" font-size="12" fill="#c8423b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >✗ 比值 0.53</text>
+<text x="590.0" y="140.0" font-size="12" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >α=2</text>
+<text x="581.0" y="246.0" font-size="10" fill="#2f6db5" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >z</text>
+<text x="531.2" y="225.3" font-size="10" fill="#e08a1e" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >S(z)</text>
+<text x="360.0" y="354.0" font-size="11" fill="#9aa0a6" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >只有 α=1（即 λ(y)=1/y）让 S 变换保持线段双曲长度不变。数据：精确</text>
+</svg>
