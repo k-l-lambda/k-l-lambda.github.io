@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "esbuild": "0.21.5",
-    "js-synthesizer": "1.11.0"
+    "js-synthesizer": "1.11.0",
+    "verovio": "^6.2.0"
   }
 }

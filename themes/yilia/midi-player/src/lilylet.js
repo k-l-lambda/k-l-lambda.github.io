@@ -4,11 +4,12 @@ import {sharedEngine} from './shared-engine';
 
 const scriptURL = document.currentScript.src;
 const engineURL = new URL('engine.html', scriptURL).href;
+const scoreAsset = name => new URL(`verovio/${name}`, scriptURL).href;
 let runtime;
 function loadRuntime() {
   return runtime ||= Promise.all([
-    import('https://cdn.jsdelivr.net/npm/verovio@6.2.0/dist/verovio-module.mjs'),
-    import('https://cdn.jsdelivr.net/npm/verovio@6.2.0/dist/verovio.mjs')
+    import(scoreAsset('verovio-module.mjs')),
+    import(scoreAsset('verovio.mjs'))
   ]).then(async ([wasm, api]) => ({module: await wasm.default(), Toolkit: api.VerovioToolkit}))
     .catch(error => {runtime = null; throw error;});
 }
