@@ -13,6 +13,36 @@ function loadRuntime() {
   ]).then(async ([wasm, api]) => ({module: await wasm.default(), Toolkit: api.VerovioToolkit}))
     .catch(error => {runtime = null; throw error;});
 }
+// Verovio left-aligns a single system that does not fill the page and pads the
+// right with blank space, so a short score clings to the left of the column. When
+// the whole score is one such system, trim that space to a symmetric margin and give
+// the SVG its natural width so `.lilylet-score > svg { margin-inline:auto }` centers
+// it. With svgViewBox the outer <svg> carries a pixel viewBox and wraps an inner
+// definition-scale <svg> in engraving units; both are cropped together and the outer
+// is sized explicitly so it stops stretching to the column. Multi-system (and
+// multi-page) scores already fill the width and are returned unchanged.
+function centerShortScore(svg) {
+  if ((svg.match(/class="system"/g) || []).length !== 1) return svg;
+  const outer = svg.match(/<svg\b[^>]*\bviewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
+  const inner = svg.match(/<svg\b[^>]*class="definition-scale"[^>]*\bviewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/);
+  if (!outer || !inner) return svg;
+  const outerW = parseFloat(outer[3]), innerW = parseFloat(inner[3]);
+  const pm = svg.match(/<g class="page-margin" transform="translate\((-?[\d.]+),\s*-?[\d.]+\)"/);
+  if (!pm) return svg;
+  const leftMargin = parseFloat(pm[1]);
+  // Staff lines are the only paths that start at local x=0 with stroke-width 13.
+  const rights = [...svg.matchAll(/<path d="M0 -?[\d.]+ L([\d.]+) -?[\d.]+"[^>]*?\bstroke-width="13"/g)].map(m => parseFloat(m[1]));
+  if (!rights.length) return svg;
+  const systemWidth = Math.max(...rights);
+  if (systemWidth >= innerW - leftMargin * 2 - 1) return svg; // already fills the line
+  const cropInnerW = systemWidth + leftMargin * 2;
+  const cropOuterW = +(cropInnerW * outerW / innerW).toFixed(2);
+  const out = svg
+    .replace(outer[0], outer[0].replace(/\bviewBox="[^"]*"/, `viewBox="0 ${outer[2]} ${cropOuterW} ${outer[4]}"`))
+    .replace(inner[0], inner[0].replace(/\bviewBox="[^"]*"/, `viewBox="0 ${inner[2]} ${cropInnerW} ${inner[4]}"`));
+  const outerTag = out.match(/<svg\b[^>]*>/)[0];
+  return out.replace(outerTag, outerTag.replace(/<svg\b/, `<svg style="width:${cropOuterW}px"`));
+}
 async function mount(root) {
   root.setAttribute('aria-busy', 'true');
   const status = document.createElement('span'); status.textContent = 'Loading score…';
@@ -58,9 +88,11 @@ async function mount(root) {
       const toolkit = new Toolkit(module);
       try {
         toolkit.setOptions({pageWidth: Math.max(600, Math.round(width * 100 / 21)),
-          pageHeight: 16000, scale: 21, adjustPageHeight: true, svgViewBox: true, header: 'none', footer: 'none'});
+          pageHeight: 16000, scale: 21, adjustPageHeight: true, svgViewBox: true,
+          pageMarginLeft: 100, pageMarginRight: 100, header: 'none', footer: 'none'});
         if (!toolkit.loadData(mei)) throw new Error('Could not engrave score');
-        score.innerHTML = Array.from({length: toolkit.getPageCount()}, (_, i) => toolkit.renderToSVG(i + 1, {})).join('');
+        const pages = Array.from({length: toolkit.getPageCount()}, (_, i) => toolkit.renderToSVG(i + 1, {}));
+        score.innerHTML = pages.length === 1 ? centerShortScore(pages[0]) : pages.join('');
         if (laidOut < 0) {
           midi = toolkit.renderToMIDI();
           if (root.hasAttribute('data-playable')) notesAt = scoreTiming(toolkit.renderToTimemap({}));
