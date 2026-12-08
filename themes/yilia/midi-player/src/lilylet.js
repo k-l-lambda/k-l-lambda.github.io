@@ -48,27 +48,51 @@ async function mount(root) {
   const client = {deactivate() {playing = false; started = false; clearTimeout(timer); refresh();}};
   try {
     const {module, Toolkit} = await loadRuntime();
-    const toolkit = new Toolkit(module);
-    let midi, svg;
-    try {
-      // Wide measures retain dense chords without squeezing their accidentals.
-      // Scale 21 is 60% of the original 35; scale notation and lyrics together.
-      toolkit.setOptions({pageWidth:4200, pageHeight:16000, scale:21, adjustPageHeight:true, header:'none', footer:'none'});
-      if (!toolkit.loadData(root.dataset.mei.replaceAll(' wordpos="u"', ''))) throw new Error('Could not engrave score');
-      svg = Array.from({length:toolkit.getPageCount()}, (_, i) => toolkit.renderToSVG(i + 1, {})).join('');
-      midi = toolkit.renderToMIDI();
-      if (root.hasAttribute('data-playable')) notesAt = scoreTiming(toolkit.renderToTimemap({}));
-    } finally {toolkit.destroy();}
-    const score = document.createElement('div'); score.className = 'lilylet-score'; score.innerHTML = svg;
-    root.querySelector('code')?.remove(); root.append(score, bar);
-    // IDs are scoped to this score; separate blocks can contain identical MEI IDs.
-    for (const note of score.querySelectorAll('.note[id]')) {
-      const heads = noteHeads.get(note.id) || [];
-      heads.push(...note.querySelectorAll('.notehead'));
-      noteHeads.set(note.id, heads);
+    const mei = root.dataset.mei.replaceAll(' wordpos="u"', '');
+    const score = document.createElement('div'); score.className = 'lilylet-score';
+    let midi, laidOut = -1;
+    // Verovio draws a page at scale% of its pageWidth, so sizing the page to the
+    // column keeps the staff size fixed and the score inside the container.
+    function engrave() {
+      const width = Math.max(240, Math.floor(root.clientWidth || 800));
+      const toolkit = new Toolkit(module);
+      try {
+        toolkit.setOptions({pageWidth: Math.max(600, Math.round(width * 100 / 21)),
+          pageHeight: 16000, scale: 21, adjustPageHeight: true, svgViewBox: true, header: 'none', footer: 'none'});
+        if (!toolkit.loadData(mei)) throw new Error('Could not engrave score');
+        score.innerHTML = Array.from({length: toolkit.getPageCount()}, (_, i) => toolkit.renderToSVG(i + 1, {})).join('');
+        if (laidOut < 0) {
+          midi = toolkit.renderToMIDI();
+          if (root.hasAttribute('data-playable')) notesAt = scoreTiming(toolkit.renderToTimemap({}));
+        }
+      } finally {toolkit.destroy();}
+      laidOut = width;
+      // IDs are scoped to this score; separate blocks can contain identical MEI IDs.
+      const active = new Set(highlighted);
+      noteHeads.clear();
+      for (const note of score.querySelectorAll('.note[id]')) {
+        const heads = noteHeads.get(note.id) || [];
+        heads.push(...note.querySelectorAll('.notehead'));
+        noteHeads.set(note.id, heads);
+      }
+      for (const id of active) for (const head of noteHeads.get(id) || []) head.classList.add('lilylet-note-active');
     }
+    root.querySelector('code')?.remove(); root.append(score, bar);
+    engrave();
     root.removeAttribute('data-lilylet-pending'); root.setAttribute('data-lilylet', '');
     if (!root.hasAttribute('data-playable')) {bar.remove(); return;}
+    // Re-engrave for the new width instead of letting the SVG shrink; a CSS
+    // scale would leave the staves a different size than the column expects.
+    let resizeTimer;
+    const onResize = new ResizeObserver(() => {
+      if (Math.abs(Math.floor(root.clientWidth || 800) - laidOut) < 16) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!root.isConnected) return;
+        try {engrave();} catch (error) {status.textContent = error.message;}
+      }, 200);
+    });
+    onResize.observe(root);
     const bytes = Uint8Array.from(atob(midi), c => c.charCodeAt(0)).buffer;
     data = timeline(new Uint8Array(bytes));
     play = document.createElement('button'); play.type = 'button'; play.className = 'lilylet-play'; play.disabled = true;
