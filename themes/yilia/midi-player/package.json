@@ -8,7 +8,7 @@
     "test": "node tests/midi.cjs && node tests/score-timing.cjs"
   },
   "devDependencies": {
-    "esbuild": "0.21.5",
+    "esbuild": "0.28.1",
     "js-synthesizer": "1.11.0",
     "verovio": "^6.2.0"
   }
