@@ -7,7 +7,7 @@
     "test": "node tests/mathjax.cjs"
   },
   "devDependencies": {
-    "@k-l-lambda/lilylet-markdown": "0.1.77",
+    "@k-l-lambda/lilylet-markdown": "0.1.78",
     "esbuild": "0.21.5",
     "sha1": "^1.1.1"
   }
