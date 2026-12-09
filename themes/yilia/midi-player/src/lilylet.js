@@ -30,8 +30,11 @@ function centerShortScore(svg) {
   const pm = svg.match(/<g class="page-margin" transform="translate\((-?[\d.]+),\s*-?[\d.]+\)"/);
   if (!pm) return svg;
   const leftMargin = parseFloat(pm[1]);
-  // Staff lines are the only paths that start at local x=0 with stroke-width 13.
-  const rights = [...svg.matchAll(/<path d="M0 -?[\d.]+ L([\d.]+) -?[\d.]+"[^>]*?\bstroke-width="13"/g)].map(m => parseFloat(m[1]));
+  // Staff lines are horizontal paths with stroke-width 13. Verovio draws them per
+  // measure (M0→L{w1}, M{w1}→L{w2}, …), so the system ends at the furthest right end,
+  // not at the end of the segment that starts at x=0 (that is only the first measure).
+  const rights = [...svg.matchAll(/<path d="M-?[\d.]+ (-?[\d.]+) L([\d.]+) (-?[\d.]+)"[^>]*?\bstroke-width="13"/g)]
+    .filter(m => m[1] === m[3]).map(m => parseFloat(m[2]));
   if (!rights.length) return svg;
   const systemWidth = Math.max(...rights);
   if (systemWidth >= innerW - leftMargin * 2 - 1) return svg; // already fills the line
@@ -80,6 +83,21 @@ async function mount(root) {
     const {module, Toolkit} = await loadRuntime();
     const mei = root.dataset.mei.replaceAll(' wordpos="u"', '');
     const score = document.createElement('div'); score.className = 'lilylet-score';
+    // Verovio is run with header:'none' (its page header would also defeat the
+    // short-score cropping), so show the Lilylet [title]/[subtitle] headers, which
+    // the encoder writes as <title> elements in the MEI titleStmt, as an HTML caption.
+    const titleStmt = mei.match(/<titleStmt>[\s\S]*?<\/titleStmt>/)?.[0];
+    const titles = titleStmt ? Array.from(new DOMParser().parseFromString(titleStmt, 'application/xml').getElementsByTagName('title'),
+      node => node.textContent.trim()).filter(Boolean) : [];
+    let caption;
+    if (titles.length) {
+      caption = document.createElement('div'); caption.className = 'lilylet-title';
+      titles.slice(0, 2).forEach((text, i) => {
+        const line = document.createElement('div');
+        line.className = i ? 'lilylet-subtitle' : 'lilylet-title-main'; line.textContent = text;
+        caption.append(line);
+      });
+    }
     let midi, laidOut = -1;
     // Verovio draws a page at scale% of its pageWidth, so sizing the page to the
     // column keeps the staff size fixed and the score inside the container.
@@ -109,7 +127,9 @@ async function mount(root) {
       }
       for (const id of active) for (const head of noteHeads.get(id) || []) head.classList.add('lilylet-note-active');
     }
-    root.querySelector('code')?.remove(); root.append(score, bar);
+    root.querySelector('code')?.remove();
+    if (caption) root.append(caption);
+    root.append(score, bar);
     engrave();
     root.removeAttribute('data-lilylet-pending'); root.setAttribute('data-lilylet', '');
     if (!root.hasAttribute('data-playable')) {bar.remove(); return;}
@@ -172,15 +192,40 @@ async function mount(root) {
   } catch (error) {
     status.textContent = `Score unavailable: ${error.message}`;
     const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Retry';
-    retry.onclick = () => {unsubscribe?.(); bar.remove(); root.querySelector('.lilylet-score')?.remove(); mount(root);};
+    retry.onclick = () => {unsubscribe?.(); bar.remove(); root.querySelector('.lilylet-title')?.remove(); root.querySelector('.lilylet-score')?.remove(); mount(root);};
     bar.append(retry);
   } finally {root.removeAttribute('aria-busy');}
+  const teardown = () => {disposed = true; client.deactivate(); unsubscribe?.(); engine?.release(client);};
+  root.addEventListener('lilylet:dispose', teardown);
   window.addEventListener('pagehide', event => {
     if (event.persisted) {client.deactivate(); engine?.pause(client); return;}
-    disposed = true; client.deactivate(); unsubscribe?.(); engine?.release(client);
+    teardown();
   });
 }
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) {observer.unobserve(entry.target); mount(entry.target);}
 }, {rootMargin:'200px'});
-for (const root of document.querySelectorAll('[data-lilylet][data-mei]')) observer.observe(root);
+// The host page may swap its content in place (pjax/SPA navigation) instead of
+// reloading, so this script runs once but new score blocks keep arriving. Observe
+// every block once, and re-scan whenever navigation finishes or the DOM changes.
+function scan() {
+  for (const root of document.querySelectorAll('[data-lilylet][data-mei]')) {
+    if (root.dataset.lilyletObserved) continue;
+    root.dataset.lilyletObserved = '1';
+    observer.observe(root);
+  }
+}
+scan();
+// Stop playback of the outgoing page before its blocks are replaced.
+document.addEventListener('pjax:send', () => {
+  for (const root of document.querySelectorAll('[data-lilylet][data-mei]'))
+    root.dispatchEvent(new Event('lilylet:dispose'));
+});
+for (const type of ['pjax:complete', 'pjax:end', 'turbo:load', 'swup:content:replace'])
+  document.addEventListener(type, scan);
+let scanScheduled = false;
+new MutationObserver(() => {
+  if (scanScheduled) return;
+  scanScheduled = true;
+  queueMicrotask(() => {scanScheduled = false; scan();});
+}).observe(document.documentElement, {childList: true, subtree: true});
