@@ -84,19 +84,26 @@ async function mount(root) {
     const mei = root.dataset.mei.replaceAll(' wordpos="u"', '');
     const score = document.createElement('div'); score.className = 'lilylet-score';
     // Verovio is run with header:'none' (its page header would also defeat the
-    // short-score cropping), so show the Lilylet [title]/[subtitle] headers, which
-    // the encoder writes as <title> elements in the MEI titleStmt, as an HTML caption.
+    // short-score cropping), so show the Lilylet [title]/[subtitle]/[composer]
+    // headers, which the encoder writes as elements in the MEI titleStmt, as an
+    // HTML caption.
     const titleStmt = mei.match(/<titleStmt>[\s\S]*?<\/titleStmt>/)?.[0];
-    const titles = titleStmt ? Array.from(new DOMParser().parseFromString(titleStmt, 'application/xml').getElementsByTagName('title'),
-      node => node.textContent.trim()).filter(Boolean) : [];
+    const stmt = titleStmt ? new DOMParser().parseFromString(titleStmt, 'application/xml') : null;
+    const read = tag => stmt ? Array.from(stmt.getElementsByTagName(tag), node => node.textContent.trim()).filter(Boolean) : [];
+    const titles = read('title'), composers = read('composer');
     let caption;
-    if (titles.length) {
+    if (titles.length || composers.length) {
       caption = document.createElement('div'); caption.className = 'lilylet-title';
       titles.slice(0, 2).forEach((text, i) => {
         const line = document.createElement('div');
         line.className = i ? 'lilylet-subtitle' : 'lilylet-title-main'; line.textContent = text;
         caption.append(line);
       });
+      for (const text of composers.slice(0, 1)) {
+        const line = document.createElement('div');
+        line.className = 'lilylet-composer'; line.textContent = text;
+        caption.append(line);
+      }
     }
     let midi, laidOut = -1;
     // Verovio draws a page at scale% of its pageWidth, so sizing the page to the
