@@ -136,7 +136,9 @@ async function mount(root) {
     }
     root.querySelector('code')?.remove();
     if (caption) root.append(caption);
-    root.append(score, bar);
+    // Controls sit above the score so play/pause and the seek bar are reachable
+    // before reading it; the title caption stays on top.
+    root.append(bar, score);
     engrave();
     root.removeAttribute('data-lilylet-pending'); root.setAttribute('data-lilylet', '');
     if (!root.hasAttribute('data-playable')) {bar.remove(); return;}
