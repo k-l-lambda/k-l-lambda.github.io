@@ -16,6 +16,7 @@
 .lilylet-title { padding: .9em 1em 0; text-align: center; line-height: 1.4; font-family: "Times New Roman", Times, "Songti SC", "Noto Serif CJK SC", serif; }
 .lilylet-title-main { font-size: 1.05em; font-weight: 600; }
 .lilylet-subtitle { font-size: .85em; color: #666; }
+.lilylet-composer { margin-top: .25em; font-size: .9em; text-align: right; }
 .lilylet-score { overflow-x: auto; padding: .7em 0; }
 .lilylet-score svg { display: block; width: 100%; height: auto; max-width: none; }
 .lilylet-score > svg { margin-inline: auto; }
