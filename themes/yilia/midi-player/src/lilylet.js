@@ -135,10 +135,11 @@ async function mount(root) {
       for (const id of active) for (const head of noteHeads.get(id) || []) head.classList.add('lilylet-note-active');
     }
     root.querySelector('code')?.remove();
+    // The whole score area — controls first, then the title caption, then the
+    // engraved score — so the player bar heads the block.
+    root.append(bar);
     if (caption) root.append(caption);
-    // Controls sit above the score so play/pause and the seek bar are reachable
-    // before reading it; the title caption stays on top.
-    root.append(bar, score);
+    root.append(score);
     engrave();
     root.removeAttribute('data-lilylet-pending'); root.setAttribute('data-lilylet', '');
     if (!root.hasAttribute('data-playable')) {bar.remove(); return;}
