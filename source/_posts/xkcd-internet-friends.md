@@ -5,7 +5,9 @@ tags:
   - translation
   - comic
   - 中文
+date: 2026-12-20 21:53:28
 ---
+
 
 <figure>
   <img src="/images/xkcd-internet_friends-1.png" alt="xkcd 3338: Internet Friends 中文翻译">
