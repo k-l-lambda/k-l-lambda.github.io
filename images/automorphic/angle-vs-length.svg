@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420"><title>角度诚实长度撒谎</title><rect width="900" height="420" fill="#fff"/><text x="155.0" y="18.0" font-size="12" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >同一欧氏长度，双曲长度不同</text>
+<line x1="112.5" y1="345.75" x2="172.5" y2="345.75" stroke="#c8423b" stroke-width="3"/>
+<text x="178.5" y="349.8" font-size="10" fill="#c8423b" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=0.5  双曲=2.00</text>
+<line x1="112.5" y1="326.5" x2="172.5" y2="326.5" stroke="#9aa0a6" stroke-width="3"/>
+<text x="178.5" y="330.5" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=1.0  双曲=1.00</text>
+<line x1="112.5" y1="288.0" x2="172.5" y2="288.0" stroke="#9aa0a6" stroke-width="3"/>
+<text x="178.5" y="292.0" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=2.0  双曲=0.50</text>
+<line x1="112.5" y1="211.0" x2="172.5" y2="211.0" stroke="#2f6db5" stroke-width="3"/>
+<text x="178.5" y="215.0" font-size="10" fill="#2f6db5" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=4.0  双曲=0.25</text>
+<text x="155.0" y="385.0" font-size="11" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >纸上一样长，双曲差 8 倍</text>
+<text x="155.0" y="399.0" font-size="10" fill="#c8423b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >（y=0.5 红色：双曲 2.0）</text>
+<text x="155.0" y="413.0" font-size="10" fill="#2f6db5" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >（y=4 蓝色：双曲 0.25）</text>
+<text x="435.0" y="18.0" font-size="12" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >同一双曲长度，欧氏长度不同</text>
+<line x1="413.5" y1="345.75" x2="431.5" y2="345.75" stroke="#2f6db5" stroke-width="3"/>
+<text x="437.5" y="349.8" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=0.5  欧氏≈19px</text>
+<line x1="403.5" y1="326.5" x2="441.5" y2="326.5" stroke="#2f6db5" stroke-width="3"/>
+<text x="447.5" y="330.5" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=1.0  欧氏≈38px</text>
+<line x1="384.5" y1="288.0" x2="460.5" y2="288.0" stroke="#2f6db5" stroke-width="3"/>
+<text x="466.5" y="292.0" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=2.0  欧氏≈77px</text>
+<text x="435.0" y="385.0" font-size="11" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >双曲长度相同，纸上差 4 倍</text>
+<text x="715.0" y="18.0" font-size="12" fill="#33363b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >角度可信，长度不可信</text>
+<line x1="690.0" y1="345.75" x2="775.0" y2="345.75" stroke="#c8423b" stroke-width="2.2"/>
+<line x1="690.0" y1="345.75" x2="738.0" y2="276.75" stroke="#c8423b" stroke-width="2.2"/>
+<path d="M712.0,345.8 L712.0,344.6 L711.9,343.5 L711.7,342.4 L711.6,341.3 L711.3,340.3 L711.0,339.2 L710.6,338.1 L710.2,337.1 L709.8,336.1 L709.3,335.1 L708.7,334.1 L708.1,333.2 L707.4,332.3 L706.7,331.5 L706.0,330.6 L705.2,329.8 L704.4,329.1 L703.5,328.4 L702.6,327.7" fill="none" stroke="#c8423b" stroke-width="1.4"/>
+<text x="717.0" y="333.8" font-size="10" fill="#c8423b" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >θ=55°</text>
+<text x="781.0" y="349.8" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=0.5</text>
+<line x1="690.0" y1="288.0" x2="725.0" y2="288.0" stroke="#2f6db5" stroke-width="2.2"/>
+<line x1="690.0" y1="288.0" x2="710.0" y2="260.0" stroke="#2f6db5" stroke-width="2.2"/>
+<path d="M712.0,288.0 L712.0,286.9 L711.9,285.8 L711.7,284.7 L711.6,283.6 L711.3,282.5 L711.0,281.4 L710.6,280.4 L710.2,279.3 L709.8,278.3 L709.3,277.4 L708.7,276.4 L708.1,275.5 L707.4,274.6 L706.7,273.7 L706.0,272.9 L705.2,272.1 L704.4,271.3 L703.5,270.6 L702.6,270.0" fill="none" stroke="#2f6db5" stroke-width="1.4"/>
+<text x="717.0" y="276.0" font-size="10" fill="#2f6db5" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >θ=55°</text>
+<text x="731.0" y="292.0" font-size="10" fill="#9aa0a6" text-anchor="start" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >y=2.0</text>
+<text x="715.0" y="385.0" font-size="11" fill="#2a9d4e" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >两处 θ 相同 → 保角 ✓</text>
+<text x="715.0" y="399.0" font-size="10" fill="#c8423b" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >射线长不同 → 长度不可信 ✗</text>
+<text x="450.0" y="414.0" font-size="11" fill="#9aa0a6" text-anchor="middle" font-weight="normal" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" >数据：精确（双曲长=欧氏长/y；保角性来自保角度量的定义）</text>
+</svg>
