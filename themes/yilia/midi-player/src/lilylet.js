@@ -52,7 +52,7 @@ async function mount(root) {
   const bar = document.createElement('div'); bar.className = 'lilylet-controls'; bar.append(status);
   root.prepend(bar);
   let engine, unsubscribe, timer, playing = false, started = false, tick = 0, disposed = false;
-  let play, progress, time, data, notesAt;
+  let play, progress, time, data, notesAt, shownPlaying;
   const noteHeads = new Map();
   let highlighted = new Set();
   function highlight(milliseconds) {
@@ -69,8 +69,14 @@ async function mount(root) {
   const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
   function refresh() {
     if (!play) return;
-    play.innerHTML = icon(playing ? 'M4 2h3v12H4zM9 2h3v12H9z' : 'M3 2v12l10-6z');
-    play.title = playing ? 'Pause' : 'Play'; play.setAttribute('aria-label', play.title);
+    // Only touch the button's children when the state changes: update() calls
+    // refresh() every 16 ms, and replacing the SVG under a pressed pointer
+    // makes the browser drop the click.
+    if (shownPlaying !== playing) {
+      shownPlaying = playing;
+      play.innerHTML = icon(playing ? 'M4 2h3v12H4zM9 2h3v12H9z' : 'M3 2v12l10-6z');
+      play.title = playing ? 'Pause' : 'Play'; play.setAttribute('aria-label', play.title);
+    }
     const seconds = Math.min(data.duration, data.tickToTime(tick));
     highlight(seconds * 1000);
     time.textContent = `${formatTime(seconds)} / ${formatTime(data.duration)}`;
