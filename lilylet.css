@@ -1,6 +1,6 @@
-.lilylet-container { margin: 1.5em 0; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; background: white; color: #333; }
+.lilylet-container { margin: 1.5em 0; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; overflow: clip; background: white; color: #333; }
 .lilylet-container > code { display: block; max-height: 6em; overflow: auto; white-space: pre; padding: 1em; }
-.lilylet-controls { display: flex; gap: 10px; align-items: center; min-height: 28px; margin: 12px; padding: 8px 12px; border-radius: 6px; background: #f0f0f0; font: 12px system-ui, sans-serif; }
+.lilylet-controls { position: sticky; top: var(--lilylet-sticky-top, 0px); z-index: 10; display: flex; gap: 10px; align-items: center; min-height: 28px; margin: 12px; padding: 8px 12px; border-radius: 6px; background: #f0f0f0; font: 12px system-ui, sans-serif; }
 .lilylet-controls button { display: flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; padding: 0; cursor: pointer; border: 0; border-radius: 50%; }
 .lilylet-controls .lilylet-play { background: #0e639c; color: white; }
 .lilylet-controls .lilylet-play:hover { background: #1177bb; }
