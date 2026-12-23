@@ -1,5 +1,5 @@
 // One persistent audio engine per article, hosted outside individual player frames.
-import {AudioWorkletNodeSynthesizer, Constants, disableLogging, LogLevel} from 'js-synthesizer';
+import {AudioWorkletNodeSynthesizer, Constants, LogLevel} from 'js-synthesizer';
 import {ensureAssetCache, assetURL, loadSoundfont} from './asset-cache';
 import {applyProgramGain} from './sf2-gain';
 const listeners = new Set();
@@ -28,12 +28,12 @@ const engine = {
       publish({phase: 'loading', stage: 'warmup', label: 'Warming up audio engine'});
       await audio.audioWorklet.addModule(assetURL('libfluidsynth.js'));
       await audio.audioWorklet.addModule(assetURL('js-synthesizer.worklet.js'));
-      // The bundled libfluidsynth stubs fluid_stat/fluid_file_test and logs an error
-      // for every probe; suppress those non-fatal errors in the worklet console.
-      disableLogging(LogLevel.Error);
       const instance = new AudioWorkletNodeSynthesizer();
       instance.init(audio.sampleRate, {initialGain: .8, polyphony: 512, chorusActive: false, reverbActive: false});
       node = instance.createAudioNode(audio); node.connect(audio.destination);
+      // The bundled libfluidsynth stubs fluid_stat/fluid_file_test and logs an error
+      // for every probe; suppress those non-fatal errors inside the worklet.
+      instance._handleLoggingChanged(LogLevel.Error);
       // Balance the GM presets in memory (piano/strings); gm.sf3 stays stock.
       await instance.loadSFont(applyProgramGain(font));
       synth = instance;
