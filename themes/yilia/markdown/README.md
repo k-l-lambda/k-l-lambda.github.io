@@ -4,8 +4,8 @@
 Use a `lyl.play` (or `lilylet.play`) fenced block for a playable score, or
 `lyl` for notation only.
 
-The theme owns `@k-l-lambda/lilylet-markdown` 0.1.80 (bundling the parser and
-MEI encoder of `@k-l-lambda/lilylet` 0.1.105) and its build dependencies
+The theme owns `@k-l-lambda/lilylet-markdown` 0.1.81 (bundling the parser and
+MEI encoder of `@k-l-lambda/lilylet` 0.1.106) and its build dependencies
 in `../source-src/lilylet/`. The Hexo root needs no additional dependencies.
 From the blog root, rebuild and verify the committed CommonJS bundle with:
 
