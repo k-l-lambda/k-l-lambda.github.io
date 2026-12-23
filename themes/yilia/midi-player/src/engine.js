@@ -1,6 +1,7 @@
 // One persistent audio engine per article, hosted outside individual player frames.
 import {AudioWorkletNodeSynthesizer, Constants} from 'js-synthesizer';
 import {ensureAssetCache, assetURL, loadSoundfont} from './asset-cache';
+import {applyProgramGain} from './sf2-gain';
 const listeners = new Set();
 let state = {phase: 'idle', label: 'Preparing piano'};
 let audio, synth, node, pending, owner, queue = Promise.resolve();
@@ -30,7 +31,8 @@ const engine = {
       const instance = new AudioWorkletNodeSynthesizer();
       instance.init(audio.sampleRate, {initialGain: .8, polyphony: 512, chorusActive: false, reverbActive: false});
       node = instance.createAudioNode(audio); node.connect(audio.destination);
-      await instance.loadSFont(font);
+      // Balance the GM presets in memory (piano/strings); gm.sf3 stays stock.
+      await instance.loadSFont(applyProgramGain(font));
       synth = instance;
       publish({phase: 'ready', label: 'Piano ready'});
     })().catch(async error => {
