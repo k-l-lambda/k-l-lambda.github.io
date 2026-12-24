@@ -90,25 +90,29 @@ async function mount(root) {
     const mei = root.dataset.mei.replaceAll(' wordpos="u"', '');
     const score = document.createElement('div'); score.className = 'lilylet-score';
     // Verovio is run with header:'none' (its page header would also defeat the
-    // short-score cropping), so show the Lilylet [title]/[subtitle]/[composer]
-    // headers, which the encoder writes as elements in the MEI titleStmt, as an
-    // HTML caption.
+    // short-score cropping), so show the Lilylet [title]/[subtitle]/[composer]/
+    // [arranger]/[lyricist] headers, which the encoder writes as elements in the
+    // MEI titleStmt, as an HTML caption.
     const titleStmt = mei.match(/<titleStmt>[\s\S]*?<\/titleStmt>/)?.[0];
     const stmt = titleStmt ? new DOMParser().parseFromString(titleStmt, 'application/xml') : null;
     const read = tag => stmt ? Array.from(stmt.getElementsByTagName(tag), node => node.textContent.trim()).filter(Boolean) : [];
-    const titles = read('title'), composers = read('composer');
+    const titles = read('title'), composers = read('composer'),
+      arrangers = read('arranger'), lyricists = read('lyricist');
     let caption;
-    if (titles.length || composers.length) {
+    if (titles.length || composers.length || arrangers.length || lyricists.length) {
       caption = document.createElement('div'); caption.className = 'lilylet-title';
       titles.slice(0, 2).forEach((text, i) => {
         const line = document.createElement('div');
         line.className = i ? 'lilylet-subtitle' : 'lilylet-title-main'; line.textContent = text;
         caption.append(line);
       });
-      for (const text of composers.slice(0, 1)) {
-        const line = document.createElement('div');
-        line.className = 'lilylet-composer'; line.textContent = text;
-        caption.append(line);
+      for (const [tag, cls, texts] of [['composer', 'lilylet-composer', composers],
+        ['arranger', 'lilylet-arranger', arrangers], ['lyricist', 'lilylet-lyricist', lyricists]]) {
+        for (const text of texts.slice(0, 1)) {
+          const line = document.createElement('div');
+          line.className = cls; line.textContent = text;
+          caption.append(line);
+        }
       }
     }
     let midi, laidOut = -1;
